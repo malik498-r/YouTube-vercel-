@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gm gpt - YT Downloader</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { background: #000; color: #fff; font-family: 'Segoe UI', sans-serif; }
+        .main-card { background: #111; border: 1px solid #333; border-radius: 20px; }
+        .btn-grad { background: linear-gradient(to right, #ff0000, #cc0000); }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-6">
+
+    <div class="main-card p-8 w-full max-w-lg shadow-2xl">
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-extrabold text-red-600 tracking-tight">Gm gpt</h1>
+            <p class="text-gray-400 mt-2">Free YouTube Video & Shorts Downloader</p>
+        </div>
+
+        <div class="space-y-4">
+            <input type="text" id="urlInput" placeholder="Paste YouTube Link (Shorts or Video)..." 
+                   class="w-full p-4 rounded-xl bg-zinc-900 border border-zinc-800 focus:outline-none focus:border-red-500 transition-all text-white">
+            
+            <button onclick="startDownload()" 
+                    class="w-full btn-grad p-4 rounded-xl font-bold text-lg hover:scale-105 transition-transform">
+                <i class="fa-solid fa-download mr-2"></i> Download Now
+            </button>
+        </div>
+
+        <div id="loader" class="hidden mt-6 text-center">
+            <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-red-600 mx-auto"></div>
+            <p class="mt-2 text-gray-400">Processing Link...</p>
+        </div>
+
+        <div id="result" class="hidden mt-8 border-t border-zinc-800 pt-6">
+            <iframe id="dlFrame" class="w-full h-80 rounded-xl" src=""></iframe>
+        </div>
+    </div>
+
+    <script>
+        function startDownload() {
+            const url = document.getElementById('urlInput').value;
+            const result = document.getElementById('result');
+            const loader = document.getElementById('loader');
+            const frame = document.getElementById('dlFrame');
+
+            if (!url.includes('youtube.com') && !url.includes('youtu.be')) {
+                alert('Malik, sahi YouTube link to daalo!');
+                return;
+            }
+
+            loader.classList.remove('hidden');
+            result.classList.add('hidden');
+
+            // Using a stable public API for downloading
+            setTimeout(() => {
+                loader.classList.add('hidden');
+                result.classList.remove('hidden');
+                frame.src = `https://loader.to/api/card/?url=${encodeURIComponent(url)}&color=ff0000`;
+            }, 1500);
+        }
+    </script>
+
+</body>
+</html>
